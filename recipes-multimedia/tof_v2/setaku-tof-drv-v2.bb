@@ -28,13 +28,9 @@ do_module_signing[fakeroot] = "1"
 do_install() {
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers
     install -m 0644 ${B}/easy_csi2_reader.ko -D ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/setaku-tof-v2.ko
-    install -d ${D}${sysconfdir}/modprobe.d
-    install -m 0644 ${THISDIR}/*.conf -D ${D}${sysconfdir}/modprobe.d/
     install -D -m 0644 ${WORKDIR}/setaku-tof-v2.service \
         ${D}${systemd_system_unitdir}/setaku-tof-v2.service
 }
 
 # Leave the .ko to kernel-module-split; ${PN} automatically depends on that package.
-FILES:${PN} += "${sysconfdir}/udev/rules.d \
-    ${sysconfdir}/modprobe.d \
-    ${systemd_system_unitdir}/setaku-tof-v2.service"
+FILES:${PN} += "${systemd_system_unitdir}/setaku-tof-v2.service"
