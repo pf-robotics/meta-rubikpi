@@ -30,7 +30,7 @@ CORE_IMAGE_BASE_INSTALL += " \
     packagegroup-qcom-test-pkgs \
     first-login \
     rubikpi3-thermal \
-    setaku-tof-v2 \
+    setaku-tof-drv-v2 \
     pfr-ansible-bootstrap \
     pfr-camera-config \
     pfr-fan-watchdog \
