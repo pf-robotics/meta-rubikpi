@@ -30,6 +30,8 @@ do_install() {
     install -m 0644 ${B}/easy_csi2_reader.ko -D ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/setaku-tof-v2.ko
     install -D -m 0644 ${WORKDIR}/setaku-tof-v2.service \
         ${D}${systemd_system_unitdir}/setaku-tof-v2.service
+    ln -sf /etc/systemd/system/setaku-tof-v2.service \
+        ${D}${systemd_system_unitdir}/multi-user.target.wants/setaku-tof-v2.service
 }
 
 # Leave the .ko to kernel-module-split; ${PN} automatically depends on that package.
