@@ -18,6 +18,7 @@ SRCBRANCH  = "le-services.lnx.1.0.r1-rel"
 SRCREV     = "bc8d77091b55ce79b8010e8d27f6c3009cdfa9bd"
 
 SRC_URI  = "${SRCPROJECT};branch=${SRCBRANCH};destsuffix=le-camera-server \
+            file://cam-server.service \
             file://cam-server-env \
             file://cam-server-tmpfiles.conf"
 
@@ -46,6 +47,9 @@ do_install:append () {
     if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
         install -d ${D}/etc/systemd/system/
         install -d ${D}/etc/systemd/system/multi-user.target.wants/
+        # Override the service installed by upstream CMake with the local unit.
+        install -m 0644 ${WORKDIR}/cam-server.service \
+            ${D}/etc/systemd/system/cam-server.service
         # enable the service for multi-user.target
         ln -sf /etc/systemd/system/cam-server.service \
            ${D}/etc/systemd/system/multi-user.target.wants/cam-server.service
