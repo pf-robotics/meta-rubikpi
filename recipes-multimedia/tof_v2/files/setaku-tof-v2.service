@@ -1,0 +1,12 @@
+[Unit]
+Description=Load Setaku ToF v2 driver
+RequiresMountsFor=/var/opt/pfr
+ConditionPathExists=/var/opt/pfr/use_v2_tof
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/insmod /lib/modules/%v/kernel/drivers/setaku-tof-v2.ko
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
