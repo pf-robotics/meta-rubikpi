@@ -37,4 +37,5 @@ do_install() {
 }
 
 # Leave the .ko to kernel-module-split; ${PN} automatically depends on that package.
-FILES:${PN} += "${systemd_system_unitdir}/setaku-tof-v2.service"
+FILES:${PN} += "/etc/systemd/system/setaku-tof-v2.service"
+FILES:${PN} += "/etc/systemd/system/multi-user.target.wants/setaku-tof-v2.service"
