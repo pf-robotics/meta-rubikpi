@@ -55,7 +55,6 @@ do_install:append() {
         install -m 0755 ${B}/sanitized_headers/camera/media/*.h -D ${D}${includedir}/camera/media/
         install -d ${D}${includedir}/dt-bindings
         install -m 0644 ${S}/${HEADERS_DIR}/dt-bindings/*.h -D ${D}${includedir}/dt-bindings/
-        install -m 0644 ${THISDIR}/camera.rules -D ${D}${sysconfdir}/udev/rules.d/camera.rules
         install -d ${D}${sysconfdir}/modprobe.d
         install -m 0644 ${THISDIR}/*.conf -D ${D}${sysconfdir}/modprobe.d/
 }
